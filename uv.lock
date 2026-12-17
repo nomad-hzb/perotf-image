@@ -4789,7 +4789,7 @@ wheels = [
 [[package]]
 name = "nomad-perotf"
 version = "1.0.0"
-source = { git = "https://github.com/nomad-hzb/nomad-perotf.git#791e425bc06c6e5b393b1300ba1b8bed028ef904" }
+source = { git = "https://github.com/nomad-hzb/nomad-perotf.git#8e12a5cf1a349c9922867ae8d7aa5a40aa5a73dd" }
 dependencies = [
     { name = "nomad-baseclasses" },
     { name = "nomad-lab" },

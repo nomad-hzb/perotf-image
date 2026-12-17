@@ -87,11 +87,20 @@ plugins:
       "nomad_perotf.parsers:perotf_experiment_parser",
       "nomad_perotf.apps:perotf_voila_app",
       "nomad_perotf.apps:solar_cell_overview_entry_point",
+      "nomad_perotf.dashboards:perotf_analysis_tools",
       "apps/1_all/1_entries",
       "kit_eln",
       "perovskite_solar_cell_database.apps:solar_cells",
       ]
     options:
+      # Dashboards menu: opens the App Dashboard of the Voila-Apps-V2 repo in the user's own
+      # `voila` NORTH tool. The folder after `projects/` is the ID of the project that holds
+      # the repo (NOMAD 2.0.2 mounts projects at projects/<id>; before: uploads/<name>-<id>).
+      # `launch_modes: ["tab"]` would offer only the new tab, without the embedded view
+      # (the embedded view needs the framing change in nginx_base_conf).
+      "nomad_perotf.dashboards:perotf_analysis_tools":
+        notebook_path: "projects/tkdvmzhrTFG1LhNeVxdz2A/Voila-Apps-V2/apps/App_dashboard/app_dashboard.ipynb"
+        north_path: "/backend/north"
       kit_eln:
         entry_point_type: app
         app:

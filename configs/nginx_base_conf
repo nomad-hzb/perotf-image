@@ -368,6 +368,13 @@ location /backend/north/ {
     client_max_body_size 500m;
     proxy_pass http://north:9000;
 
+    # NORTH sends "frame-ancestors 'none'", which stops the Dashboards page from showing the
+    # peroTF apps inside it. Allow framing by pages of this same address only. Remove these
+    # three lines to go back; set `launch_modes: ["tab"]` for the dashboard in nomad.yaml.
+    proxy_hide_header Content-Security-Policy;
+    proxy_hide_header X-Frame-Options;
+    add_header Content-Security-Policy "frame-ancestors 'self'" always;
+
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
